@@ -9,7 +9,6 @@ interface EditReviewModalProps {
     title: string;
     description: string;
   };
-  userId?: number;
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
@@ -17,7 +16,6 @@ interface EditReviewModalProps {
 
 export default function EditReviewModal({
   review,
-  userId,
   isOpen,
   onClose,
   onSuccess,
@@ -49,7 +47,6 @@ export default function EditReviewModal({
         body: JSON.stringify({
           title,
           description,
-          userId,
         }),
       });
 

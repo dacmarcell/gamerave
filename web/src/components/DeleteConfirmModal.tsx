@@ -5,7 +5,6 @@ import { apiFetch } from "@/lib/api";
 
 interface DeleteConfirmModalProps {
   reviewId: number;
-  userId?: number;
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
@@ -13,7 +12,6 @@ interface DeleteConfirmModalProps {
 
 export default function DeleteConfirmModal({
   reviewId,
-  userId,
   isOpen,
   onClose,
   onSuccess,
@@ -28,7 +26,7 @@ export default function DeleteConfirmModal({
     setError("");
 
     try {
-      const res = await apiFetch(`/reviews/${reviewId}?userId=${userId}`, {
+      const res = await apiFetch(`/reviews/${reviewId}`, {
         method: "DELETE",
       });
 

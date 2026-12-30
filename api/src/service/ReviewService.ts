@@ -19,8 +19,8 @@ export class ReviewService {
     return await this.reviewRepository.findOneBy({ id });
   }
 
-  async save(createReviewDto: CreateReviewDto) {
-    const { title, description, gameName, gameId, userId } = createReviewDto;
+  async save(createReviewDto: CreateReviewDto, userId: number) {
+    const { title, description, gameName, gameId } = createReviewDto;
     
     let game;
     if (gameId) {

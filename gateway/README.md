@@ -35,7 +35,7 @@ O projeto pode ser configurado via variáveis de ambiente, especialmente útil a
 | :--- | :--- | :--- |
 | `API_URL` | `http://localhost:3333` | Endereço do serviço de API. |
 | `WEB_URL` | `http://localhost:3000` | Endereço do serviço Web (Frontend). |
-| `JWT_SECRET` | `default_secret_key...` | Chave secreta para validação dos tokens JWT. |
+| `JWT_SECRET` | obrigatória | Chave dos tokens JWT, com no mínimo 32 bytes e igual à da API. Gere com `openssl rand -hex 32`. |
 
 ## 🚀 Como Executar
 
@@ -47,6 +47,7 @@ Certifique-se de ter o JDK 17 instalado e execute:
 
 ### Via Docker
 O gateway está integrado ao `docker-compose.yml` na raiz do projeto.
+Antes, crie o `.env` na raiz a partir do `.env.example` e preencha `JWT_SECRET`.
 ```bash
 docker-compose up --build
 ```

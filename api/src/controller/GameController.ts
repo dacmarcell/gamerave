@@ -45,12 +45,7 @@ export class GameController {
 
   async like(request: Request, response: Response) {
     const id = parseInt(request.params.id);
-    const { userId } = request.body;
-
-    if (!userId) {
-      response.status(401);
-      return { message: 'Unauthorized: userId is required' };
-    }
+    const { userId } = response.locals;
 
     try {
       const game = await this.gameService.like(id, userId);

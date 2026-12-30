@@ -35,10 +35,6 @@ export default function ReviewLikeButton({
     try {
       const res = await apiFetch(`/like-review/${reviewId}`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ userId: user.id }),
       });
 
       if (!res.ok) throw new Error("Failed to like review");

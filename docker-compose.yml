@@ -23,6 +23,7 @@ services:
       DB_PASSWORD: game-review
       DB_NAME: gamerave
       PORT: 3333
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env da raiz}
     depends_on:
       - db
 
@@ -46,7 +47,7 @@ services:
     environment:
       API_URL: http://api:3333
       WEB_URL: http://web:3000
-      JWT_SECRET: default_secret_key_change_in_production
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env da raiz}
     depends_on:
       - api
 
