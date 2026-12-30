@@ -5,10 +5,11 @@ export class User {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({ unique: true })
+    // Fora das consultas por padrao: o usuario vai junto nas respostas de review.
+    @Column({ unique: true, select: false })
     email: string;
 
-    @Column()
+    @Column({ select: false })
     passwordHash: string;
 
     @CreateDateColumn()
