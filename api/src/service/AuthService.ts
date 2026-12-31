@@ -34,7 +34,10 @@ export class AuthService {
             throw new Error("Email and password are required");
         }
 
-        const user = await this.userRepository.findOneBy({ email });
+        const user = await this.userRepository.findOne({
+            where: { email },
+            select: { id: true, email: true, passwordHash: true }
+        });
         if (!user) {
             throw new Error("Invalid credentials");
         }
