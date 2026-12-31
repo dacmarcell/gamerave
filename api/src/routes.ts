@@ -20,20 +20,23 @@ export const Routes = [
     method: 'post',
     route: '/games',
     controller: GameController,
-    action: 'save'
+    action: 'save',
+    auth: true
   },
   {
     method: 'delete',
     route: '/games/:id',
     controller: GameController,
-    action: 'remove'
+    action: 'remove',
+    auth: true
   },
   // Likes and Dislikes
   {
     method: 'post',
     route: '/like/:id',
     controller: GameController,
-    action: 'like'
+    action: 'like',
+    auth: true
   },
   // Reviews
   {
@@ -52,26 +55,30 @@ export const Routes = [
     method: 'post',
     route: '/reviews',
     controller: ReviewController,
-    action: 'save'
+    action: 'save',
+    auth: true
   },
   {
     method: 'put',
     route: '/reviews/:id',
     controller: ReviewController,
-    action: 'update'
+    action: 'update',
+    auth: true
   },
   {
     method: 'delete',
     route: '/reviews/:id',
     controller: ReviewController,
-    action: 'remove'
+    action: 'remove',
+    auth: true
   },
   // Review Likes and Dislikes
   {
     method: 'post',
     route: '/like-review/:id',
     controller: ReviewController,
-    action: 'likeReview'
+    action: 'likeReview',
+    auth: true
   },
   // Auth
   {

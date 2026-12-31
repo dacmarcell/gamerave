@@ -5,7 +5,6 @@ import { apiFetch } from "@/lib/api";
 
 interface WriteReviewModalProps {
   gameId: number;
-  userId: number;
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
@@ -13,7 +12,6 @@ interface WriteReviewModalProps {
 
 export default function WriteReviewModal({
   gameId,
-  userId,
   isOpen,
   onClose,
   onSuccess,
@@ -40,7 +38,6 @@ export default function WriteReviewModal({
           title,
           description,
           gameId,
-          userId,
         }),
       });
 

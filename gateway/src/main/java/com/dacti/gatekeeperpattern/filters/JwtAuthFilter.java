@@ -23,7 +23,7 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
         ServerHttpRequest request = exchange.getRequest();
         String path = request.getPath().toString();
 
-        if(!path.startsWith("/api") || !path.startsWith("/api/games")){
+        if(!AccessRules.needsToken(request.getMethod().name(), path)){
             return chain.filter(exchange);
         }
 

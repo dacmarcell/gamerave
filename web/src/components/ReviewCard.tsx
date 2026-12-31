@@ -108,14 +108,12 @@ function ReviewCard(props: ReviewCardProps) {
         <>
           <EditReviewModal
             review={review}
-            userId={user?.id}
             isOpen={isEditOpen}
             onClose={() => setIsEditOpen(false)}
             onSuccess={handleSuccess}
           />
           <DeleteConfirmModal
             reviewId={review.id}
-            userId={user?.id}
             isOpen={isDeleteOpen}
             onClose={() => setIsDeleteOpen(false)}
             onSuccess={handleSuccess}

@@ -2,8 +2,7 @@ import { AppDataSource } from "../data-source";
 import { User } from "../entity/User";
 import * as bcrypt from "bcryptjs";
 import * as jwt from "jsonwebtoken";
-
-const JWT_SECRET = process.env.JWT_SECRET || "default_secret_key_change_in_production";
+import { JWT_SECRET } from "../config/jwt";
 
 export class AuthService {
     private userRepository = AppDataSource.getRepository(User);

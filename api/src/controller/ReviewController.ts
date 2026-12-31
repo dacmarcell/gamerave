@@ -24,7 +24,10 @@ export class ReviewController {
 
   async save(request: Request, response: Response) {
     try {
-      const review = await this.reviewService.save(request.body);
+      const review = await this.reviewService.save(
+        request.body,
+        response.locals.userId
+      );
       response.status(201);
       return review;
     } catch (error: any) {
@@ -36,11 +39,7 @@ export class ReviewController {
   async update(request: Request, response: Response) {
     try {
       const id = parseInt(request.params.id);
-      const { userId } = request.body;
-      if (!userId) {
-        response.status(401);
-        return { message: 'Unauthorized: userId is required' };
-      }
+      const { userId } = response.locals;
       const review = await this.reviewService.update(id, request.body, userId);
       if (!review) {
         response.status(404);
@@ -57,12 +56,7 @@ export class ReviewController {
   async remove(request: Request, response: Response) {
     try {
       const id = parseInt(request.params.id);
-      const userId = parseInt(request.query.userId as string);
-      
-      if (!userId || isNaN(userId)) {
-        response.status(401);
-        return { message: 'Unauthorized: userId is required in query params' };
-      }
+      const { userId } = response.locals;
 
       const success = await this.reviewService.remove(id, userId);
       if (!success) {
@@ -93,12 +87,7 @@ export class ReviewController {
 
   async likeReview(request: Request, response: Response) {
     const id = parseInt(request.params.id);
-    const { userId } = request.body;
-
-    if (!userId) {
-      response.status(401);
-      return { message: 'Unauthorized: userId is required' };
-    }
+    const { userId } = response.locals;
 
     try {
       const review = await this.reviewService.likeReview(id, userId);

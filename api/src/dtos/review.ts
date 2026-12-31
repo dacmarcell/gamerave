@@ -3,7 +3,6 @@ export interface CreateReviewDto {
   description: string;
   gameName?: string;
   gameId?: number;
-  userId: number;
 }
 
 export interface UpdateReviewDto extends Partial<CreateReviewDto> {}
